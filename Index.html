@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MacrosGDRpe4fect | Eclipse Replays</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f17; color: #fff; max-width: 820px; margin: 40px auto; padding: 0 20px; }
+    header { text-align: center; margin-bottom: 30px; }
+    h1 { color: #a855f7; margin: 0; font-size: 32px; letter-spacing: 0.5px; }
+    h1 span { color: #fff; }
+    .sub { color: #a1a1aa; font-size: 14px; margin-top: 6px; }
+    input { width: 100%; padding: 14px; margin-bottom: 20px; border-radius: 10px; border: 1px solid #27273a; background: #181824; color: #fff; font-size: 16px; box-sizing: border-box; outline: none; }
+    input:focus { border-color: #a855f7; }
+    .card { background: #181824; border: 1px solid #27273a; padding: 16px 20px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .info h3 { margin: 0 0 8px 0; font-size: 18px; }
+    .badge { background: #262638; padding: 4px 9px; border-radius: 6px; font-size: 12px; color: #c084fc; margin-right: 6px; display: inline-block; margin-bottom: 4px; }
+    .btn { background: #a855f7; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; white-space: nowrap; transition: 0.2s; }
+    .btn:hover { background: #9333ea; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Macros<span>GDR</span>pe4fect</h1>
+    <p class="sub">Official .GDR macro archive recorded on Eclipse by <strong>pe4fect</strong> • <span id="total">0</span> macros</p>
+  </header>
+
+  <input type="text" id="busca" placeholder="Search by level name or ID..." onkeyup="filtrar()">
+  <div id="lista"></div>
+
+  <script>
+    let macros = [];
+
+    fetch('macros.json')
+      .then(res => res.json())
+      .then(dados => {
+        macros = dados;
+        document.getElementById('total').innerText = macros.length;
+        mostrar(macros);
+      });
+
+    function mostrar(lista) {
+      const container = document.getElementById('lista');
+      container.innerHTML = lista.map(m => `
+        <div class="card">
+          <div class="info">
+            <h3>${m.nome} <span style="color:#71717a; font-size:14px; font-weight:normal;">by ${m.criador}</span></h3>
+            <div>
+              <span class="badge">ID: ${m.id}</span>
+              <span class="badge">${m.categoria}</span>
+              <span class="badge">${m.fisica}</span>
+            </div>
+          </div>
+          <a class="btn" href="macros/${m.arquivo}" download>Download .GDR</a>
+        </div>
+      `).join('');
+    }
+
+    function filtrar() {
+      const termo = document.getElementById('busca').value.toLowerCase();
+      const filtrados = macros.filter(m => 
+        m.nome.toLowerCase().includes(termo) || m.id.toString().includes(termo)
+      );
+      mostrar(filtrados);
+    }
+  </script>
+</body>
+</html>
